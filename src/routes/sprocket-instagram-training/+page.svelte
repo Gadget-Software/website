@@ -3,10 +3,10 @@
 </script>
 
 <svelte:head>
-  <title>Sprocket Instagram Training | Sanath Sambamoorthi</title>
+  <title>Sprocket Instagram Marketing | Sanath Sambamoorthi</title>
   <meta
     name="description"
-    content="Apply for Sprocket Instagram Training - a hands-on group for people serious about growing their business through Instagram."
+    content="Apply for Sprocket Instagram Marketing - a hands-on group for people serious about growing their business through Instagram."
   />
 </svelte:head>
 

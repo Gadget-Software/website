@@ -11,7 +11,7 @@
   let whatsappNumber = "";
   
   const FORMSPREE = "https://formspree.io/f/mwpndjey";
-  const VSL_ID = "Aw6d6Aww4MU";
+  const VSL_ID = "2JO3IYdCsq4";
 
   let submitting = false;
   let submitted = false;
@@ -50,6 +50,12 @@
       title: "Discover Your Own Gifts",
       body: "An ethos of discovering your own strengths and unique gifts, and learning to package them so they help others - and you - come alive through a real process of growth that's tested by action, reflection, and repetition.",
     },
+  ];
+
+  // Video testimonials (YouTube Shorts IDs)
+  const videoTestimonials = [
+    { handle: "@wynprovisation", youtubeId: "8WhSs0Ern24" },
+    { handle: "@harold2herald", youtubeId: "01dzx6gnFgg" },
   ];
 
   function buildMessage() {
@@ -139,14 +145,14 @@
         </svg>
         <h1 class="mega-title">SPROCKET</h1>
       </div>
-      <p class="mega-subtitle">INSTAGRAM TRAINING</p>
+      <p class="mega-subtitle">INSTAGRAM MARKETING</p>
       <p class="text-lg md:text-2xl text-cyan-100 max-w-2xl">
         You sell transformation. You built an audience. But it is not financially stable enough to go deeper with the work, yet.
       </p>
       <div class="vsl">
         <iframe
            src="https://www.youtube-nocookie.com/embed/{VSL_ID}?rel=0&modestbranding=1&playsinline=1"
-           title="Sprocket Instagram Training"
+           title="Sprocket Instagram Marketing"
            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
            allowfullscreen
            loading="lazy"
@@ -327,6 +333,22 @@
 <section class="bg-gray-50 text-cyan-900">
   <div class="max-w-screen-lg mx-auto px-4 py-12 md:py-20">
     <h2 class="section-title text-center">What members say</h2>
+    <div class="video-testimonials mt-8">
+      {#each videoTestimonials as t}
+        <figure class="video-card">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/{t.youtubeId}?rel=0&modestbranding=1&playsinline=1"
+              title="Testimonial from {t.handle}"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+          <figcaption>{t.handle}</figcaption>
+        </figure>
+      {/each}
+    </div>
     <blockquote class="testimonial mt-8">
       <p>
         "Your proactive approach is effective. Thank you for inviting me - it was quite helpful for my process.
@@ -362,7 +384,7 @@
       {:else}
         <form class="wrap" on:submit={onSubmit}>
           <div class="contact-form" style="max-width:640px;">
-            <h2>Sprocket Instagram Training Application</h2>
+            <h2>Sprocket Instagram Marketing Application</h2>
 
             <label>
               What is your Instagram profile?
@@ -473,9 +495,8 @@
     margin: -0.5rem 0 0 0;
   }
   .vsl {
-    width: min(340px, 86vw);
-    aspect-ratio: 9 / 16;
-    max-height: 72vh;
+    width: min(800px, 92vw);
+    aspect-ratio: 16 / 9;
     border-radius: 16px;
     overflow: hidden;
     background: #000;
@@ -582,6 +603,49 @@
     color: #444;
     line-height: 1.5;
     margin: 0;
+  }
+
+  /* video testimonials */
+  .video-testimonials {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 320px));
+    justify-content: center;
+    gap: 1.5em;
+    margin-bottom: 2.5em;
+  }
+
+  @media (max-width: 640px) {
+    .video-testimonials {
+      grid-template-columns: minmax(0, 320px);
+    }
+  }
+
+  .video-card {
+    margin: 0;
+    text-align: center;
+  }
+
+  .video-frame {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0b1730;
+    box-shadow: 0 2px 16px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  .video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .video-card figcaption {
+    margin-top: 0.7em;
+    font-weight: 600;
+    color: #164e63;
   }
 
   /* testimonial */
